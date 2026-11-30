@@ -11,6 +11,16 @@
   "schedule": ["* 0-5 * * 1"],
   "updateNotScheduled": false,
   "rebaseWhen": "conflicted",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The browser job's Playwright image tag in ci.yml is the version of @playwright/test, so it moves with it",
+      "managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/"],
+      "matchStrings": ["playwright-version: (?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "@playwright/test",
+      "datasourceTemplate": "npm"
+    }
+  ],
   "packageRules": [
     {
       "description": "Every non-major update of a repository in one pull request a week, so its CI runs once for all of them",
