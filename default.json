@@ -30,11 +30,11 @@
       "groupSlug": "all-non-major"
     },
     {
-      "description": "Our own packages: one group, raised as soon as they are published, as pnpm's minimumReleaseAgeExclude lets them in",
+      "description": "Our own packages: one group, without the release-age wait, as pnpm's minimumReleaseAgeExclude lets them in. It is raised or updated once a day, early in the morning, so its CI runs once a day instead of once per release",
       "matchPackageNames": ["@whatsaaaa/*"],
       "groupName": "@whatsaaaa packages",
       "minimumReleaseAge": null,
-      "schedule": ["at any time"]
+      "schedule": ["* 0-5 * * *"]
     },
     {
       "description": "Template updates come from our own template, whose git tags carry no release time to wait on. They stay a pull request of their own, raised right away",
